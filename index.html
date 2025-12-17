@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Halaman VB</title>
+
+<style>
+*{box-sizing:border-box}
+body{
+    margin:0;
+    font-family:Arial, Helvetica, sans-serif;
+    background:linear-gradient(135deg,#2b1055,#3c1361,#5f0f40);
+    color:#fff;
+    overflow-x:hidden;
+}
+header{
+    padding:30px 20px;
+    text-align:center;
+    background:rgba(0,0,0,0.4);
+    box-shadow:0 4px 15px rgba(0,0,0,0.5);
+}
+header h1{
+    margin:0;
+    font-size:2.5em;
+    color:#b57cff;
+}
+header p{opacity:.9}
+
+.container{
+    padding:40px 20px;
+    max-width:1100px;
+    margin:auto;
+}
+
+.section{
+    background:rgba(255,255,255,0.08);
+    margin-bottom:30px;
+    padding:25px;
+    border-radius:16px;
+    box-shadow:0 8px 25px rgba(0,0,0,0.4);
+    transform:translateY(50px);
+    opacity:0;
+    transition:all .8s ease;
+}
+.section.show{
+    transform:translateY(0);
+    opacity:1;
+}
+
+.section h2{
+    color:#b57cff;
+    margin-top:0;
+}
+
+.flex{
+    display:flex;
+    flex-wrap:wrap;
+    gap:20px;
+    align-items:center;
+}
+
+.logo{
+    max-width:220px;
+    animation:float 3s ease-in-out infinite;
+}
+
+@keyframes float{
+    0%{transform:translateY(0)}
+    50%{transform:translateY(-15px)}
+    100%{transform:translateY(0)}
+}
+
+.card{
+    flex:1;
+    min-width:250px;
+    background:rgba(0,0,0,0.4);
+    padding:20px;
+    border-radius:14px;
+    transition:.3s;
+}
+.card:hover{transform:scale(1.05)}
+
+ul{padding-left:20px}
+li{margin-bottom:8px}
+
+footer{
+    text-align:center;
+    padding:20px;
+    background:rgba(0,0,0,0.5);
+    color:#ccc;
+}
+button{
+    background:#b57cff;
+    border:none;
+    padding:12px 20px;
+    border-radius:30px;
+    cursor:pointer;
+    font-weight:bold;
+    margin-top:10px;
+}
+button:hover{background:#9b5de5}
+
+.hidden{display:none}
+</style>
+</head>
+<body>
+
+<header>
+    <h1>Visual Basic .NET</h1>
+    <p>Sejarah, Keunggulan, Manfaat, dan Perbandingan</p>
+</header>
+
+<div class="container">
+
+    <div class="section">
+        <div class="flex">
+            <img class="logo" src="vb.png" alt="Logo VB.NET">
+            <div>
+                <h2>VB.NET ?</h2>
+                <p>VB.NET adalah bahasa pemrograman buatan Microsoft yang berjalan di atas platform <b>.NET Framework</b> dan <b>.NET</b>. Bahasa ini merupakan penerus dari Visual Basic klasik dengan konsep pemrograman modern berbasis Object-Oriented Programming (OOP).</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="section">
+        <h2>Sejarah VB.NET</h2>
+        <p>VB.NET pertama kali diperkenalkan pada tahun <b>2002</b> bersamaan dengan .NET Framework 1.0. Bahasa ini menggantikan Visual Basic 6.0 yang sebelumnya bersifat procedural. Dengan hadirnya VB.NET, Microsoft membawa konsep OOP penuh, garbage collection, dan keamanan yang lebih baik.</p>
+        <p>Seiring waktu, VB.NET terus berkembang dan terintegrasi dengan Visual Studio, mendukung pembuatan aplikasi desktop, web, dan service.</p>
+    </div>
+
+    <div class="section">
+        <h2>Keunggulan VB.NET</h2>
+        <div class="flex">
+            <div class="card">
+                <ul>
+                    <li>Mudah dipelajari, sintaks mirip bahasa manusia</li>
+                    <li>Terintegrasi kuat dengan Visual Studio</li>
+                    <li>Dukungan penuh OOP</li>
+                    <li>Manajemen memori otomatis (Garbage Collection)</li>
+                    <li>Mudah membuat aplikasi Windows</li>
+                </ul>
+            </div>
+            <div class="card">
+                <ul>
+                    <li>Stabil untuk aplikasi enterprise</li>
+                    <li>Banyak library bawaan .NET</li>
+                    <li>Debugging sangat powerful</li>
+                    <li>Mendukung GUI dengan drag & drop</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <div class="section">
+        <h2>Manfaat VB.NET</h2>
+        <p>VB.NET banyak digunakan untuk:</p>
+        <ul>
+            <li>Aplikasi desktop (kasir, inventori, sekolah)</li>
+            <li>Aplikasi perkantoran</li>
+            <li>Aplikasi database</li>
+            <li>Aplikasi enterprise internal</li>
+        </ul>
+    </div>
+
+    <div class="section">
+        <h2>Kekurangan VB.NET</h2>
+        <ul>
+            <li>Kurang populer dibanding C#</li>
+            <li>Jarang dipakai di startup modern</li>
+            <li>Komunitas lebih kecil</li>
+            <li>Kurang cocok untuk cross-platform murni</li>
+        </ul>
+    </div>
+
+    <div class="section">
+        <h2>Perbandingan dengan Bahasa Lain</h2>
+        <button onclick="toggleCompare()">Tampilkan</button>
+        <div id="compare" class="hidden">
+            <ul>
+                <li><b>VB.NET vs C#</b>: C# lebih populer dan fleksibel, VB.NET lebih mudah untuk pemula.</li>
+                <li><b>VB.NET vs Java</b>: Java lebih cross-platform, VB.NET unggul di Windows.</li>
+                <li><b>VB.NET vs Python</b>: Python lebih sederhana dan modern, VB.NET lebih kuat di aplikasi Windows GUI.</li>
+            </ul>
+        </div>
+    </div>
+
+</div>
+
+<footer>
+    <button onclick="refreshPage()">🔄 Refresh Halaman</button>
+    <p>&copy; Albian Arif 2025</p>
+  
+</footer>
+
+<script src="history.js"></script>
+
+</body>
+</html>
