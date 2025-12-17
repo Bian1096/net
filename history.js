@@ -1,0 +1,1 @@
+const s=document.querySelectorAll(".section"),o=new IntersectionObserver(e=>{e.forEach(t=>{t.isIntersecting&&t.target.classList.add("show")})},{threshold:.2});s.forEach(e=>o.observe(e));function toggleCompare(){document.getElementById("compare").classList.toggle("hidden")}function refreshPage(){location.reload()}
